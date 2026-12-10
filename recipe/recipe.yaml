@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-periodic-review
+  version: "0.6.0"
+  python_min: "3.12"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtail-periodic-review/wagtail_periodic_review-${{ version }}.tar.gz
+  sha256: ebb589a3f8fd58a0c49025700cc21be6c02b4d9afb9c559c59a876839be1caf9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - flit-core >=3.2,<4
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - django >=5.2
+    - wagtail >=7.0
+    - python-dateutil >=2.8,<3.0.0
+
+tests:
+  - python:
+      imports:
+        - wagtail_periodic_review
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: A Wagtail package for periodic page content reviews
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/zerolab/wagtail-periodic-review
+  repository: https://github.com/zerolab/wagtail-periodic-review
+
+extra:
+  recipe-maintainers:
+    - rxm7706
